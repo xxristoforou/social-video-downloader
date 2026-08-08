@@ -47,6 +47,7 @@ export default function App() {
   });
   const [serverStatus, setServerStatus] = useState('checking'); // 'online', 'offline', 'checking'
   const [showSettings, setShowSettings] = useState(false);
+  const [showGuide, setShowGuide] = useState(false);
 
   const [url, setUrl] = useState('');
   const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -237,14 +238,24 @@ export default function App() {
           <span className="brand-title">MediaGrabber</span>
         </div>
 
-        <div 
-          className="status-badge" 
-          onClick={() => setShowSettings(true)}
-          title="Click to configure web service address"
-        >
-          <div className={`status-dot ${serverStatus}`} />
-          <span>{serverStatus === 'online' ? 'Server Connected' : serverStatus === 'checking' ? 'Checking...' : 'Server Offline'}</span>
-          <Settings size={14} style={{ marginLeft: 2 }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <button 
+            className="clear-btn" 
+            style={{ padding: '6px 12px', background: 'rgba(255,255,255,0.1)', borderRadius: 20, color: 'white', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: 4 }}
+            onClick={() => setShowGuide(true)}
+          >
+            📖 Guide
+          </button>
+
+          <div 
+            className="status-badge" 
+            onClick={() => setShowSettings(true)}
+            title="Click to configure web service address"
+          >
+            <div className={`status-dot ${serverStatus}`} />
+            <span>{serverStatus === 'online' ? 'Connected' : serverStatus === 'checking' ? 'Checking...' : 'Offline'}</span>
+            <Settings size={14} style={{ marginLeft: 2 }} />
+          </div>
         </div>
       </header>
 
@@ -533,6 +544,46 @@ export default function App() {
                 }}
               >
                 Save Server Link
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Guide Modal */}
+      {showGuide && (
+        <div className="modal-overlay" onClick={() => setShowGuide(false)}>
+          <div className="modal-content" onClick={(e) => e.stopPropagation()} style={{ maxWidth: 550, maxHeight: '85vh', overflowY: 'auto' }}>
+            <div className="modal-header">
+              <span className="modal-title">📖 Οδηγός Χρήσης / User Guide</span>
+              <button className="clear-btn" onClick={() => setShowGuide(false)}>
+                <X size={20} />
+              </button>
+            </div>
+
+            <div style={{ fontSize: '0.9rem', color: 'var(--text-secondary)', lineHeight: '1.6' }}>
+              <h3 style={{ color: 'var(--accent)', marginTop: 0 }}>📥 Media Grabber — Δυνατότητες & Οδηγίες</h3>
+              <p>Το <strong>Media Grabber</strong> είναι μια εφαρμογή λήψης βίντεο και ήχου από κοινωνικά δίκτυα.</p>
+
+              <h4>✨ Κύριες Δυνατότητες / Key Features</h4>
+              <ul style={{ paddingLeft: 20 }}>
+                <li><strong>🎬 Πολλαπλές Πλατφόρμες</strong>: YouTube, Instagram, Facebook, TikTok, X (Twitter).</li>
+                <li><strong>🔍 Επιλογή Ποιότητας</strong>: 1080p Full HD, 720p HD, 480p & MP3 Audio.</li>
+                <li><strong>🏆 Αυτόματη Επιλογή</strong>: Προεπιλογή της υψηλότερης διαθέσιμης ανάλυσης.</li>
+                <li><strong>📱 Φιλικό προς Κινητά</strong>: Σύγχρονο περιβάλλον χρήσης για κινητές συσκευές.</li>
+              </ul>
+
+              <h4>💡 Πώς να το χρησιμοποιήσετε / How to Use</h4>
+              <ol style={{ paddingLeft: 20 }}>
+                <li>Επικολλήστε το σύνδεσμο του βίντεο στο πλαίσιο.</li>
+                <li>Πατήστε <strong>Ανάλυση / Analyze</strong>.</li>
+                <li>Επιλέξτε ποιότητα και πατήστε <strong>Download Video</strong>.</li>
+              </ol>
+            </div>
+
+            <div style={{ marginTop: 20, textAlign: 'right' }}>
+              <button className="btn-primary" onClick={() => setShowGuide(false)}>
+                OK, Κατάλαβα!
               </button>
             </div>
           </div>
